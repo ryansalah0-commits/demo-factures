@@ -42,7 +42,7 @@ scan, IBAN modifié. Au passage du 23/12/2026, **19 sur 20 ont donné exactement
 Le seul écart est sans conséquence : le fournisseur « Garage Rouemoteur » est noté « GARAGE ROUEMOTEUR », comme
 imprimé sur sa facture.
 
-Au passage précédent, 17 sur 20 étaient conformes. Un nom de fournisseur coupé en deux lignes était mal lu sans
+Avant corrections, 17 sur 20 étaient conformes. Un nom de fournisseur coupé en deux lignes était mal lu sans
 avertissement, et une échéance avait été inventée par l'IA, puis écartée par le contrôle. La consigne donnée à l'IA
 et les contrôles ont été corrigés sur ces mêmes documents : le score serait sans doute plus bas sur des factures nouvelles.
 
@@ -57,7 +57,7 @@ Une valeur lue par l'IA mais introuvable dans le PDF est effacée, jamais gardé
 - **Les scans et les photos ne sont pas lus.** Ils passent « à vérifier ». Il faut un PDF contenant du texte.
 - **L'alerte s'affiche dans la page de suivi**, il faut l'ouvrir. Aucun e-mail n'est envoyé.
 - **Une facture sans échéance lue ne déclenche pas d'alerte.** Elle est « à vérifier ».
-- **Un nom de fournisseur peut encore être mal lu sans avertissement**, surtout s'il est écrit sur deux lignes. Comparez avec le PDF avant de valider.
+- **Un nom de fournisseur peut encore être mal lu.** S'il semble incomplet, la facture passe « à vérifier » avec le motif, parfois à tort, par exemple sous un slogan. Tous les cas ne sont pas repérés : comparez avec le PDF avant de valider.
 - **Un doublon ou un IBAN modifié n'est repéré que si le nom du fournisseur est lu de la même façon.** Sinon, l'IBAN est traité comme un premier IBAN, donc « à confirmer ».
 - **L'IBAN complet reste visible dans la table de n8n**, derrière votre compte.
 - **Une facture étrangère ou un avoir** demande une vérification à la main.
