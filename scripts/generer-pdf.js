@@ -1,4 +1,5 @@
-// Fabrique les 10 PDF fictifs à partir de factures/donnees.json.
+// Fabrique les 20 PDF fictifs à partir de factures/donnees.json et de factures/modeles.
+// « npm run pdf » les refait tous ; « npm run pdf -- 11 16 » ne refait que ces numéros.
 // Chaque document est une page HTML imprimée en PDF par Microsoft Edge (aucune dépendance npm).
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -45,15 +46,20 @@ function page({ imprime: d, style }) {
 }
 
 const { documents } = JSON.parse(readFileSync(join(dossier, 'donnees.json'), 'utf8'));
+const choix = process.argv.slice(2);
 const temporaire = mkdtempSync(join(tmpdir(), 'factures-'));
 try {
-  for (const doc of documents) {
+  const imprimer = (args) => execFileSync(edge, ['--headless', '--disable-gpu', `--user-data-dir=${join(temporaire, 'profil')}`, ...args], { stdio: 'ignore', timeout: 60000 });
+  for (const doc of documents.filter((d) => !choix.length || choix.some((n) => d.fichier.startsWith(n)))) {
     const html = join(temporaire, 'page.html');
     const pdf = join(dossier, doc.fichier);
     const debut = Date.now();
-    writeFileSync(html, page(doc));
-    execFileSync(edge, ['--headless', '--disable-gpu', `--user-data-dir=${join(temporaire, 'profil')}`,
-      '--no-pdf-header-footer', `--print-to-pdf=${pdf}`, pathToFileURL(html).href], { stdio: 'ignore', timeout: 60000 });
+    writeFileSync(html, doc.modele ? readFileSync(join(dossier, 'modeles', doc.modele), 'utf8') : page(doc));
+    if (doc.scan) { // un scan n'est qu'une image, un peu de travers et sans texte
+      imprimer(['--window-size=794,1123', '--hide-scrollbars', `--screenshot=${join(temporaire, 'scan.png')}`, pathToFileURL(html).href]);
+      writeFileSync(html, '<style>@page{size:A4;margin:0}html,body{margin:0;height:295mm;overflow:hidden;background:#ddd}img{width:100%;transform:rotate(-1.2deg);filter:grayscale(1) contrast(.85)}</style><img src="scan.png">');
+    }
+    imprimer(['--no-pdf-header-footer', `--print-to-pdf=${pdf}`, pathToFileURL(html).href]);
     if (!existsSync(pdf) || statSync(pdf).mtimeMs < debut - 2000) throw new Error(`PDF non créé : ${doc.fichier}`);
     console.log(`${doc.fichier}  (${doc.cas})`);
   }

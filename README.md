@@ -21,24 +21,43 @@ Vos factures ne partent pas sur Internet. Toutes les sociétés et tous les mont
 | Statut | Ce que cela veut dire |
 |---|---|
 | à valider | Les contrôles sont passés. À vous de donner votre accord. |
-| à vérifier | Total faux, information manquante, doublon, ou document qui n'est pas une facture. |
+| à confirmer | Premier IBAN reçu de ce fournisseur : vérifiez-le avec lui avant de valider. |
+| à vérifier | Total faux, information manquante, doublon, IBAN modifié, ou document qui n'est pas une facture. |
 | en attente de lecture | L'IA est indisponible. La facture est conservée et sera relue automatiquement. |
-| validée, payée | Statuts que vous seul pouvez poser. « payée » arrête l'alerte. |
+| validée, rejetée | Votre décision, prise avec les boutons du tableau. |
+| payée | À poser à la main dans n8n. Arrête l'alerte. |
+
+**3. Vous validez ou rejetez**, après une page de confirmation. Un simple lien ne peut rien modifier.
+Si l'IBAN d'un fournisseur change, la facture est bloquée : c'est une fraude courante. La comparaison se
+fait avec le dernier IBAN que vous avez validé. Seuls ses 4 derniers caractères sont affichés.
+
+![Confirmation avec RIB modifié](docs/captures/5-confirmation.png)
+
+Une échéance écrite « à réception », « 30 jours » ou « 30 jours fin de mois » est calculée, et toujours signalée comme telle.
 
 ## Est-ce fiable ?
 
-Le test dépose 10 documents fictifs, dont 4 pièges : un doublon, un total faux, une facture sans
-échéance et un devis. Il simule aussi une panne de l'IA et des erreurs de lecture.
-Le résultat complet, erreurs comprises, est dans [docs/resultats.txt](docs/resultats.txt).
+Le test dépose 20 documents fictifs, dont des pièges : doublon, total faux, échéance absente, devis, avoir,
+scan, IBAN modifié. Au passage du 23/12/2026, **17 sur 20 ont donné exactement le résultat attendu** :
+10 sur 10 pour les premiers, 7 sur 10 pour les nouvelles mises en page. Les trois écarts :
+
+- **Facture de 3 pages :** l'IA a inventé une échéance. Le contrôle l'a écartée et la facture est passée « à vérifier ».
+- **Nom coupé :** « Eau & Fontaines » au lieu de « Eau & Fontaines Rivelle », **sans avertissement**. C'est l'erreur la plus gênante : il faut comparer avec le PDF avant de valider.
+- **Majuscules :** « GARAGE ROUEMOTEUR », comme imprimé, au lieu de « Garage Rouemoteur ». Sans conséquence.
+
+Aucun montant faux n'est passé inaperçu. Le test simule aussi une panne de l'IA, de fausses lectures et des
+validations frauduleuses. Tout est dans [docs/resultats.txt](docs/resultats.txt), erreurs comprises.
 
 Une valeur lue par l'IA mais introuvable dans le PDF est effacée, jamais gardée « au cas où ».
 
 ## Les limites
 
-- **Dix documents, c'est peu.** Avec de vraies factures, plus variées, il y aura des erreurs. Un essai sur les vôtres est indispensable.
+- **Vingt documents, c'est peu.** Avec de vraies factures, plus variées, il y aura des erreurs. Un essai sur les vôtres est indispensable.
 - **Les scans et les photos ne sont pas lus.** Ils passent « à vérifier ». Il faut un PDF contenant du texte.
 - **L'alerte s'affiche dans la page de suivi**, il faut l'ouvrir. Aucun e-mail n'est envoyé.
-- **Un doublon n'est repéré que si le fournisseur et le numéro sont les mêmes.**
+- **Une facture sans échéance lue ne déclenche pas d'alerte.** Elle est « à vérifier ».
+- **Un doublon ou un IBAN modifié n'est repéré que si le nom du fournisseur est lu de la même façon.** Sinon, l'IBAN est traité comme un premier IBAN, donc « à confirmer ».
+- **L'IBAN complet reste visible dans la table de n8n**, derrière votre compte.
 - **Une facture étrangère ou un avoir** demande une vérification à la main.
 - **Pas de mot de passe sur le formulaire ni sur le tableau.** Ils ne sont accessibles que depuis cet ordinateur ; il faudrait les protéger avant de les partager.
 - La page du formulaire charge une police chez Google et une icône chez n8n. Aucune facture n'est transmise.
@@ -52,8 +71,11 @@ Il faut [Docker](https://www.docker.com/products/docker-desktop/), [Node.js](htt
 3. Attendre une vingtaine de secondes, puis déposer un PDF du dossier `factures` : <http://localhost:5678/form/depot-facture>
 4. Ouvrir le tableau : <http://localhost:5678/webhook/suivi>
 
-Pour valider ou corriger une facture : ouvrir <http://localhost:5678>, créer un compte (il reste sur
-l'ordinateur), puis modifier la ligne dans la table de données `suivi_factures`.
+**Votre entreprise :** ouvrir <http://localhost:5678>, créer un compte (il reste sur l'ordinateur), puis changer
+le nom et le SIRET dans l'étape `Réglages` et publier. Ils servent à ne jamais prendre votre entreprise pour le
+fournisseur. Relancer `npm run installer` remet les valeurs de la démo.
+Pour corriger une facture ou la marquer « payée », modifier sa ligne dans la table de données `factures`.
+
 Pour relancer le test (environ 3 minutes) : `npm run test`.
 
 ![Le parcours complet dans n8n](docs/captures/4-workflow.png)

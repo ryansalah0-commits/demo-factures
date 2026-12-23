@@ -13,19 +13,29 @@ Tout tourne en local. Données 100 % fictives. Le plan détaillé est dans `docs
 - Workflow exporté en JSON sans identifiants ni secret. `.env` n'est jamais commité.
 
 ## Règles métier
-- Champs : fournisseur, numéro, date, échéance, HT, TVA, TTC.
+- Champs : fournisseur, numéro, date, échéance, HT, TVA, TTC, IBAN.
 - Contrôles : HT + TVA = TTC, champs manquants, doublon (fournisseur + numéro).
 - Au moindre doute : statut « à vérifier ». Une valeur illisible reste vide, jamais devinée.
 - Une valeur lue par le modèle doit se retrouver dans le texte du PDF, sinon elle est écartée.
 - Aucun paiement ni envoi : seul un humain valide une facture.
+- IBAN : cherché dans le texte sans le modèle, clé vérifiée, comparé au dernier IBAN validé par un humain.
+  Différent : « à vérifier, RIB modifié ». Premier : « à confirmer ». Jamais appris d'une facture non validée.
+  À l'écran, seuls les 4 derniers caractères.
+- Notre entreprise (nœud « Réglages ») n'est jamais le fournisseur. Le numéro doit suivre un libellé de facture.
+- Une échéance calculée est toujours signalée. TVA à 0 seulement avec la mention « art. 293 B ».
+- Valider ou rejeter : uniquement par la page de confirmation (POST avec jeton). Un GET ne modifie rien.
 - Si Ollama ne répond pas, la facture est conservée « en attente de lecture » et relue plus tard.
 
 ## Commandes
-- `npm run pdf` : régénère les 10 PDF depuis `factures/donnees.json` (utilise Microsoft Edge).
+- `npm run pdf` : régénère les 20 PDF depuis `factures/donnees.json` et `factures/modeles` (utilise Microsoft Edge).
 - `npm run installer` : démarre n8n, importe et publie `workflows/factures.json`.
-- `npm run test` : lit les 10 PDF, simule une panne et de fausses lectures dans des n8n jetables, puis écrit `docs/resultats.txt`.
+- `npm run test` : lit les 20 PDF, essaie les boutons, simule une panne et de fausses lectures dans des n8n jetables, puis écrit `docs/resultats.txt`.
 
 ## À savoir
 - Dans n8n, ne jamais écrire `}}` à l'intérieur d'une expression (JSON compris) : elle se ferme trop tôt.
+- La fonction `etatRib` existe dans deux nœuds, n8n ne partageant pas le code. Un test vérifie qu'elles sont identiques.
+- n8n autorise par défaut tous les sites à lire un webhook : garder « Allowed Origins » sur chaque webhook.
+- n8n ne peut pas ajouter de colonne à une table depuis un workflow : changer de colonnes demande une nouvelle table.
+- Ne pas ajuster les PDF ni les valeurs attendues pour faire passer un test : publier l'écart.
 - Une publication en ligne de commande est prise en compte en 15 secondes environ.
 - Après une modification dans l'éditeur n8n, réexporter le workflow et relancer les tests.
