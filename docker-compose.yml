@@ -1,0 +1,27 @@
+# n8n seul, base SQLite intégrée. Ollama tourne sur la machine, hors de Docker (voir docs/plan.md).
+# Les variables ont une valeur par défaut : seuls les tests les changent.
+services:
+  n8n:
+    image: docker.io/n8nio/n8n:3.7.5
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${N8N_PORT_LOCAL:-5678}:5678" # accessible depuis cette machine uniquement
+    environment:
+      GENERIC_TIMEZONE: Europe/Paris
+      TZ: Europe/Paris
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_VERSION_NOTIFICATIONS_ENABLED: "false"
+      N8N_SECURE_COOKIE: "false" # accès local en http
+    extra_hosts:
+      - "host.docker.internal:${OLLAMA_HOTE:-host-gateway}"
+    volumes:
+      - n8n-data:/home/node/.n8n
+      - ${DOSSIER_DEPOTS:-./depots}:/home/node/.n8n-files # copie de chaque PDF déposé
+      - ./workflows:/workflows:ro
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:5678/healthz || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+volumes:
+  n8n-data:

@@ -1,0 +1,12 @@
+{
+  "name": "demo-factures",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Démo n8n : lecture et contrôle de factures fournisseurs fictives, en local",
+  "type": "module",
+  "scripts": {
+    "installer": "docker compose up -d --wait && docker compose exec -T n8n n8n import:workflow --input=/workflows/factures.json && docker compose exec -T n8n n8n publish:workflow --id=DemoFactures0001",
+    "pdf": "node scripts/generer-pdf.js",
+    "test": "node scripts/tester.js"
+  }
+}

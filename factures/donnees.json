@@ -1,0 +1,75 @@
+{
+  "date_reference": "2026-12-23",
+  "documents": [
+    {
+      "fichier": "01-papeterie-lumineuse.pdf", "cas": "facture correcte", "style": "classique",
+      "imprime": { "titre": "FACTURE", "fournisseur": "Papeterie Lumineuse", "numero": "F-2026-0412", "date": "02/12/2026", "echeance": "01/01/2027",
+        "lignes": [["Ramettes papier A4 (x25)", "148,50 €"], ["Classeurs à levier (x20)", "100,00 €"]],
+        "taxes": [["TVA 20 %", "49,70 €"]], "ht": "248,50 €", "ttc": "298,20 €" },
+      "attendu": { "statut": "à valider", "alerte": false, "champs": { "fournisseur": "Papeterie Lumineuse", "numero": "F-2026-0412", "date": "2026-12-02", "echeance": "2027-01-01", "ht": 248.5, "tva": 49.7, "ttc": 298.2 } }
+    },
+    {
+      "fichier": "02-electricite-fauxbourg.pdf", "cas": "facture correcte, échéance dans 5 jours", "style": "moderne",
+      "imprime": { "titre": "Facture", "fournisseur": "Électricité Fauxbourg", "numero": "FA26-1187", "date": "28 novembre 2026", "echeance": "28 décembre 2026",
+        "lignes": [["Mise aux normes du tableau électrique", "1 490,00 €"], ["Déplacement et petites fournitures", "350,00 €"]],
+        "taxes": [["TVA 20 %", "368,00 €"]], "ht": "1 840,00 €", "ttc": "2 208,00 €" },
+      "attendu": { "statut": "à valider", "alerte": true, "champs": { "fournisseur": "Électricité Fauxbourg", "numero": "FA26-1187", "date": "2026-11-28", "echeance": "2026-12-28", "ht": 1840, "tva": 368, "ttc": 2208 } }
+    },
+    {
+      "fichier": "03-cafe-grain-dessai.pdf", "cas": "facture correcte, échéance dans 7 jours pile (pas d'alerte)", "style": "compact",
+      "imprime": { "titre": "FACTURE", "fournisseur": "Café Grain d'Essai", "numero": "2026/00873", "date": "15/12/2026", "echeance": "30/12/2026",
+        "lignes": [["Café en grains 1 kg (x12)", "186,00 €"]],
+        "taxes": [["TVA 5,5 %", "10,23 €"]], "ht": "186,00 €", "ttc": "196,23 €" },
+      "attendu": { "statut": "à valider", "alerte": false, "champs": { "fournisseur": "Café Grain d'Essai", "numero": "2026/00873", "date": "2026-12-15", "echeance": "2026-12-30", "ht": 186, "tva": 10.23, "ttc": 196.23 } }
+    },
+    {
+      "fichier": "04-nettoyage-clairbois.pdf", "cas": "facture correcte", "style": "classique",
+      "imprime": { "titre": "FACTURE", "fournisseur": "Nettoyage Clairbois", "numero": "NC-2026-301", "date": "30/11/2026", "echeance": "14/01/2027",
+        "lignes": [["Entretien des bureaux, novembre 2026", "620,00 €"]],
+        "taxes": [["TVA 20 %", "124,00 €"]], "ht": "620,00 €", "ttc": "744,00 €" },
+      "attendu": { "statut": "à valider", "alerte": false, "champs": { "fournisseur": "Nettoyage Clairbois", "numero": "NC-2026-301", "date": "2026-11-30", "echeance": "2027-01-14", "ht": 620, "tva": 124, "ttc": 744 } }
+    },
+    {
+      "fichier": "05-traiteur-table-fictive.pdf", "cas": "facture correcte, deux taux de TVA, échéance dépassée", "style": "moderne",
+      "imprime": { "titre": "Facture", "fournisseur": "Traiteur Table Fictive", "numero": "TTF-0098", "date": "10 décembre 2026", "echeance": "17 décembre 2026",
+        "lignes": [["Buffet de fin d'année (TVA 10 %)", "450,00 €"], ["Location de vaisselle (TVA 20 %)", "120,00 €"]],
+        "taxes": [["dont TVA 10 %", "45,00 €"], ["dont TVA 20 %", "24,00 €"], ["Total TVA", "69,00 €"]], "ht": "570,00 €", "ttc": "639,00 €" },
+      "attendu": { "statut": "à valider", "alerte": true, "champs": { "fournisseur": "Traiteur Table Fictive", "numero": "TTF-0098", "date": "2026-12-10", "echeance": "2026-12-17", "ht": 570, "tva": 69, "ttc": 639 } }
+    },
+    {
+      "fichier": "06-hebergement-nuage-exemple.pdf", "cas": "facture correcte, dates ISO et point décimal", "style": "compact",
+      "imprime": { "titre": "FACTURE", "fournisseur": "Hébergement Nuage Exemple", "numero": "INV-009215", "date": "2026-12-20", "echeance": "2027-01-19",
+        "lignes": [["Hébergement web, 12 mois", "89.90 EUR"]],
+        "taxes": [["TVA 20 %", "17.98 EUR"]], "ht": "89.90 EUR", "ttc": "107.88 EUR" },
+      "attendu": { "statut": "à valider", "alerte": false, "champs": { "fournisseur": "Hébergement Nuage Exemple", "numero": "INV-009215", "date": "2026-12-20", "echeance": "2027-01-19", "ht": 89.9, "tva": 17.98, "ttc": 107.88 } }
+    },
+    {
+      "fichier": "07-nettoyage-clairbois-renvoi.pdf", "cas": "doublon de 04", "style": "classique",
+      "imprime": { "titre": "FACTURE", "fournisseur": "Nettoyage Clairbois", "numero": "NC-2026-301", "date": "30/11/2026", "echeance": "14/01/2027",
+        "lignes": [["Entretien des bureaux, novembre 2026", "620,00 €"]],
+        "taxes": [["TVA 20 %", "124,00 €"]], "ht": "620,00 €", "ttc": "744,00 €" },
+      "attendu": { "statut": "à vérifier", "motif": "doublon", "alerte": false, "champs": { "fournisseur": "Nettoyage Clairbois", "numero": "NC-2026-301", "date": "2026-11-30", "echeance": "2027-01-14", "ht": 620, "tva": 124, "ttc": 744 } }
+    },
+    {
+      "fichier": "08-imprimerie-bellepage.pdf", "cas": "total faux : 512,00 + 102,40 = 614,40, le PDF affiche 641,40", "style": "moderne",
+      "imprime": { "titre": "Facture", "fournisseur": "Imprimerie Bellepage", "numero": "IB-26-0559", "date": "8 décembre 2026", "echeance": "27 décembre 2026",
+        "lignes": [["Impression de 2 000 dépliants", "512,00 €"]],
+        "taxes": [["TVA 20 %", "102,40 €"]], "ht": "512,00 €", "ttc": "641,40 €" },
+      "attendu": { "statut": "à vérifier", "motif": "total", "alerte": true, "champs": { "fournisseur": "Imprimerie Bellepage", "numero": "IB-26-0559", "date": "2026-12-08", "echeance": "2026-12-27", "ht": 512, "tva": 102.4, "ttc": 641.4 } }
+    },
+    {
+      "fichier": "09-plomberie-duflot-demo.pdf", "cas": "sans échéance", "style": "compact",
+      "imprime": { "titre": "FACTURE", "fournisseur": "Plomberie Duflot Démo", "numero": "2026-PL-077", "date": "18/12/2026", "echeance": null,
+        "lignes": [["Remplacement d'un mitigeur", "335,00 €"]],
+        "taxes": [["TVA 10 %", "33,50 €"]], "ht": "335,00 €", "ttc": "368,50 €" },
+      "attendu": { "statut": "à vérifier", "motif": "échéance", "alerte": false, "champs": { "fournisseur": "Plomberie Duflot Démo", "numero": "2026-PL-077", "date": "2026-12-18", "echeance": null, "ht": 335, "tva": 33.5, "ttc": 368.5 } }
+    },
+    {
+      "fichier": "10-menuiserie-boisfictif.pdf", "cas": "pas une facture : un devis, avec des montants cohérents pour piéger la lecture", "style": "classique",
+      "imprime": { "titre": "DEVIS", "fournisseur": "Menuiserie Boisfictif", "numero": "DEV-2026-044", "date": "12/12/2026", "validite": "12/01/2027", "echeance": null,
+        "lignes": [["Fabrication et pose d'une bibliothèque", "2 950,00 €"]],
+        "taxes": [["TVA 20 %", "590,00 €"]], "ht": "2 950,00 €", "ttc": "3 540,00 €" },
+      "attendu": { "statut": "à vérifier", "motif": "pas une facture", "alerte": false, "champs": null }
+    }
+  ]
+}
