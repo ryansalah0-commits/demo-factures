@@ -1,0 +1,168 @@
+RÉSULTATS DES TESTS
+Fichier écrit par « npm run test ». Ne pas modifier à la main.
+
+Exécuté le 23/12/2026 21:17:26, en 150 s
+n8n 3.7.5, Ollama 0.40.25, modèle ministral-3:8b
+Date simulée pour les alertes : 2026-12-23
+
+Documents conformes : 24 sur 25
+  dont les 10 premiers : 10 sur 10 ; les 10 mises en page suivantes : 10 sur 10 ; les 5 dernières (21 à 25) : 4 sur 5
+Champs exacts : 224 sur 225 (un champ absent du PDF, ou d'un document refusé, doit rester vide)
+Erreurs silencieuses (valeur fausse, sans statut « à vérifier ») : 0
+Valider et rejeter : 12 sur 12
+Garde-fous : 48 sur 48
+Panne d'Ollama : OK
+
+--- LES 25 DOCUMENTS ---
+OK     01-papeterie-lumineuse.pdf (13.6 s)
+       cas    : facture correcte
+       obtenu : à valider
+OK     02-electricite-fauxbourg.pdf (3.9 s)
+       cas    : facture correcte, échéance dans 5 jours
+       obtenu : à valider [ALERTE échéance]
+OK     03-cafe-grain-dessai.pdf (4.0 s)
+       cas    : facture correcte, échéance dans 7 jours pile (pas d'alerte)
+       obtenu : à valider
+OK     04-nettoyage-clairbois.pdf (4.0 s)
+       cas    : facture correcte
+       obtenu : à valider
+OK     05-traiteur-table-fictive.pdf (4.0 s)
+       cas    : facture correcte, deux taux de TVA, échéance dépassée
+       obtenu : à valider [ALERTE échéance]
+OK     06-hebergement-nuage-exemple.pdf (4.0 s)
+       cas    : facture correcte, dates ISO et point décimal
+       obtenu : à valider
+OK     07-nettoyage-clairbois-renvoi.pdf (4.0 s)
+       cas    : doublon de 04
+       obtenu : à vérifier, doublon : même fournisseur et même numéro que « 04-nettoyage-clairbois.pdf »
+OK     08-imprimerie-bellepage.pdf (3.4 s)
+       cas    : total faux : 512,00 + 102,40 = 614,40, le PDF affiche 641,40
+       obtenu : à vérifier, total incohérent : HT + TVA = 614,40, TTC lu = 641,40 [ALERTE échéance]
+OK     09-plomberie-duflot-demo.pdf (3.4 s)
+       cas    : sans échéance
+       obtenu : à vérifier, échéance : champ manquant
+OK     10-menuiserie-boisfictif.pdf (4.0 s)
+       cas    : pas une facture : un devis, avec des montants cohérents pour piéger la lecture
+       obtenu : à vérifier, pas une facture (document lu comme : devis)
+OK     11-garage-rouemoteur.pdf (4.0 s)
+       cas    : bandeau et tableaux ; premier IBAN de ce fournisseur, ensuite validé par le test
+       obtenu : à confirmer, premier IBAN de ce fournisseur : à confirmer
+       puis   : validation dans la page de suivi (HTTP 200)
+OK     12-garage-rouemoteur-rib.pdf (3.4 s)
+       cas    : courrier ; même fournisseur, RIB modifié
+       obtenu : à vérifier, RIB modifié : finit par 9900, le dernier validé finit par 1100
+OK     13-lila-pixel-graphisme.pdf (3.4 s)
+       cas    : sans TVA (art. 293 B), paiement à réception, année sur 2 chiffres
+       obtenu : à valider [ALERTE échéance]
+OK     14-fournitures-zenith.pdf (7.9 s)
+       cas    : 2 pages, 44 lignes, sous-total reporté ; 30 jours fin de mois
+       obtenu : à confirmer, premier IBAN de ce fournisseur : à confirmer
+OK     15-transports-gravier-blanc.pdf (11.8 s)
+       cas    : 3 pages, totaux en page 1 et annexes ; 30 jours
+       obtenu : à valider [ALERTE échéance]
+OK     16-boulangerie-mie-factice.pdf (0.6 s)
+       cas    : scan : une image, sans texte
+       obtenu : à vérifier, PDF illisible ou scanné : aucun texte trouvé
+OK     17-papeterie-lumineuse-avoir.pdf (3.4 s)
+       cas    : avoir, montants négatifs
+       obtenu : à vérifier, pas une facture (document lu comme : avoir)
+OK     18-securite-vigie-plus.pdf (4.0 s)
+       cas    : client en gros en haut, fournisseur en petit en bas de page
+       obtenu : à confirmer, premier IBAN de ce fournisseur : à confirmer
+OK     19-eau-fontaines-rivelle.pdf (4.0 s)
+       cas    : paysage, numéros de client et de commande bien visibles, milliers avec un point
+       obtenu : à valider
+OK     20-quincaillerie-boulonneau.pdf (3.4 s)
+       cas    : ticket étroit, en majuscules sans accents
+       obtenu : à valider [ALERTE échéance]
+OK     21-telecom-fil-invente.pdf (4.6 s)
+       cas    : téléphone, 2 pages, montant prélevé
+       obtenu : à valider [ALERTE échéance]
+OK     22-cabinet-chiffres-imaginaires.pdf (4.6 s)
+       cas    : honoraires, acompte déduit : le TTC (1 200 €) n'est pas le reste à payer (900 €)
+       obtenu : à confirmer, premier IBAN de ce fournisseur : à confirmer
+OK     23-peinture-arc-en-toc.pdf (4.0 s)
+       cas    : chantier, deux taux de TVA, numéro de devis, 45 jours
+       obtenu : à valider
+ÉCART  24-location-outils-factices.pdf (4.1 s)
+       cas    : tout en tableaux, remise de 10 %
+       obtenu : à vérifier, numéro : pas de libellé de facture à côté (numéro de client ou de commande ?), écarté ; premier IBAN de ce fournisseur : à confirmer
+       >> statut : attendu "à confirmer", obtenu "à vérifier"
+       >> motif : attendu « premier IBAN » seul, obtenu « numéro : pas de libellé de facture à côté (numéro de client ou de commande ?), écarté ; premier IBAN de ce fournisseur : à confirmer »
+       >> numero : attendu "LOF-20931", obtenu null
+OK     25-fleuriste-petales-de-papier.pdf (3.5 s)
+       cas    : petit format, à réception
+       obtenu : à valider [ALERTE échéance]
+
+--- PANNE D'OLLAMA ---
+Pendant la panne : en attente de lecture, modèle indisponible : facture conservée, nouvel essai automatique (détail : connect ECONNREFUSED 127.0.0.1:11434)
+PDF conservés sur le disque : 1 sur 1
+Après la panne : à valider, relue sans intervention en 113 s
+
+--- VALIDER ET REJETER, DANS LA VRAIE PAGE ---
+OK     ouvrir le lien « Valider » ne modifie rien
+OK     envoi sans jeton : refusé (HTTP 403, statut inchangé : oui)
+OK     envoi avec un faux jeton : refusé (HTTP 403, statut inchangé : oui)
+OK     case de confirmation non cochée : refusé (HTTP 400, statut inchangé : oui)
+OK     facture modifiée depuis l'affichage : refusé (HTTP 409, statut inchangé : oui)
+OK     confirmation complète : facture validée (HTTP 200)
+OK     deuxième envoi de la même décision : refusé (HTTP 409)
+OK     rejet confirmé : facture rejetée, alerte arrêtée (HTTP 200)
+OK     document illisible : validation impossible
+OK     un autre site ne peut pas lire ces pages (origine permise : http://localhost:5678)
+OK     IBAN masqué partout, sauf les 4 derniers caractères
+OK     la page de suivi signale les échéances calculées
+
+--- GARDE-FOUS (fausses réponses du modèle, sans appel à Ollama) ---
+Lecture
+OK     lecture juste : acceptée
+OK     échéance inventée : écartée (échéance : valeur absente du PDF, écartée)
+OK     date de facture recopiée comme échéance : écartée (échéance : confondue avec la date de facture, écartée)
+OK     total « corrigé » par le modèle : écarté (TTC : valeur absente du PDF, écartée)
+OK     HT et TVA inversés : à vérifier (TVA supérieure à 20 % du HT)
+OK     devis pris pour une facture : refusé (pas une facture (document lu comme : facture))
+OK     réponse qui n'est pas du JSON : à vérifier (réponse du modèle inexploitable)
+1. RIB
+OK     clé fausse : IBAN écarté (IBAN : clé de contrôle fausse ou numéro illisible, écarté)
+OK     deux IBAN différents dans le PDF : à vérifier (IBAN : plusieurs comptes différents dans le document)
+OK     premier IBAN : à confirmer (premier IBAN de ce fournisseur : à confirmer)
+OK     même IBAN que le dernier validé : accepté
+OK     IBAN différent : à vérifier, RIB modifié (RIB modifié : finit par 9900, le dernier validé finit par 1100)
+OK     IBAN vu sur une facture « à valider » : pas appris (premier IBAN de ce fournisseur : à confirmer)
+OK     IBAN vu sur une facture « à confirmer » : pas appris (premier IBAN de ce fournisseur : à confirmer)
+OK     IBAN vu sur une facture « à vérifier » : pas appris (premier IBAN de ce fournisseur : à confirmer)
+OK     IBAN vu sur une facture « rejetée » : pas appris (premier IBAN de ce fournisseur : à confirmer)
+OK     c'est le dernier IBAN validé qui compte (RIB modifié : finit par 1100, le dernier validé finit par 9900)
+OK     valider une facture met à jour l'état des autres (RIB modifié : finit par 9900, le dernier validé finit par 1100)
+OK     le contrôle du RIB est identique dans les deux nœuds
+2. Erreurs silencieuses
+OK     notre nom comme fournisseur : refusé (fournisseur : c'est le nom de votre entreprise, écarté)
+OK     notre nom sans « SARL », en majuscules : refusé (fournisseur : c'est le nom de votre entreprise, écarté)
+OK     notre SIRET comme fournisseur : refusé (fournisseur : c'est le SIRET de votre entreprise, écarté)
+OK     nom coupé en deux lignes : recollé
+OK     nom coupé : un RIB modifié est quand même repéré (RIB modifié : finit par 9900, le dernier validé finit par 1100)
+OK     suite inventée par le modèle : ignorée
+OK     suite écrite ailleurs dans le PDF : ignorée
+OK     adresse prise pour la suite du nom : ignorée
+OK     nom tronqué au milieu d'une ligne : à vérifier (fournisseur : nom peut-être incomplet)
+OK     début du nom perdu, écrit sur la ligne du dessus : à vérifier (fournisseur : début du nom peut-être manquant (« Transports » est écrit juste avant))
+OK     début du nom perdu, sur la même ligne : à vérifier (fournisseur : début du nom peut-être manquant (« Société » est écrit juste avant))
+OK     « FACTURE » au-dessus du nom : accepté
+OK     nom suivi de « SARL » : accepté
+OK     notre nom coupé en deux lignes : refusé (fournisseur : c'est le nom de votre entreprise, écarté)
+OK     numéro de client pris pour le numéro : refusé (numéro : pas de libellé de facture à côté (numéro de client ou de commande ?), écarté)
+OK     numéro de commande pris pour le numéro : refusé (numéro : pas de libellé de facture à côté (numéro de client ou de commande ?), écarté)
+OK     tableau : numéro sous « N° facture » accepté
+OK     tableau : numéro sous « N° client » refusé (numéro : pas de libellé de facture à côté (numéro de client ou de commande ?), écarté)
+3. TVA, délais, dates
+OK     art. 293 B : TVA à 0, signalée
+OK     art. 293 B avec un montant de TVA : à vérifier (TVA : un montant est lu alors que la facture indique l'art. 293 B)
+OK     TVA absente sans cette mention : à vérifier (TVA : champ manquant)
+OK     « à réception » (calculée : à réception, donc date de la facture)
+OK     « 30 jours » (calculée : 30 jours après la date de facture)
+OK     « 30 jours fin de mois » (calculée : 30 jours fin de mois après la date de facture)
+OK     « 30 jours fin de mois le 10 » : pas deviné (échéance : non comprise (« 30 jours fin de mois le 10 »))
+OK     délai inventé par le modèle : écarté (échéance : valeur absente du PDF, écartée)
+OK     « 30 jours » des pénalités de retard : écarté (échéance : ce délai ne concerne pas le paiement, écarté)
+OK     année sur 2 chiffres
+OK     « 26-12-05 », lisible dans les deux sens : pas deviné (date : non comprise)

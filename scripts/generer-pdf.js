@@ -1,4 +1,4 @@
-// Fabrique les 20 PDF fictifs à partir de factures/donnees.json et de factures/modeles.
+// Fabrique les 25 PDF fictifs à partir de factures/donnees.json et de factures/modeles.
 // « npm run pdf » les refait tous ; « npm run pdf -- 11 16 » ne refait que ces numéros.
 // Chaque document est une page HTML imprimée en PDF par Microsoft Edge (aucune dépendance npm).
 import { execFileSync } from 'node:child_process';

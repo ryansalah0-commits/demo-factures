@@ -37,17 +37,23 @@ Une échéance écrite « à réception », « 30 jours » ou « 30 jours fin de
 
 ## Est-ce fiable ?
 
-Le test dépose 20 documents fictifs, dont des pièges : doublon, total faux, échéance absente, devis, avoir,
-scan, IBAN modifié. Au passage du 23/12/2026, **les 20 ont donné le résultat attendu**.
+Le test dépose 25 documents fictifs. Au passage du 23/12/2026, **24 sur 25 ont donné le résultat attendu**.
 
-Ce score est à lire avec prudence. Au départ, 17 sur 20 étaient conformes :
+**Le chiffre le plus parlant : 4 sur 5 sur des factures jamais vues.** Les factures 21 à 25 ont été créées après
+les réglages, avec leurs valeurs attendues écrites d'avance, puis lues une seule fois. Rien n'a été retouché ensuite :
+le premier passage est gardé dans [docs/premier-passage.txt](docs/premier-passage.txt).
+
+- **L'écart :** sur la facture 24, tout en tableaux, le contrôle a écarté le bon numéro parce qu'il n'a pas su
+  l'associer à sa colonne. La facture est passée « à vérifier », avec le motif : aucune valeur fausse n'a été gardée.
+- **À savoir :** ces 5 factures ont été écrites par l'auteur de la démo. De vraies factures seront plus variées.
+
+**Les 20 premières** contiennent des pièges : doublon, total faux, échéance absente, devis, avoir, scan, IBAN modifié.
+Elles sont toutes conformes, mais la démo a été ajustée dessus. Au départ, 17 sur 20 l'étaient :
 
 - **Deux vraies erreurs de lecture**, corrigées dans la démo : un nom de fournisseur coupé en deux lignes, lu
   sans avertissement, et une échéance inventée par l'IA, que le contrôle avait écartée.
 - **Une erreur dans le test lui-même :** la valeur attendue était « Garage Rouemoteur », alors que la facture affiche
   « GARAGE ROUEMOTEUR ». Cette valeur a été corrigée. Le 20ᵉ document conforme vient de là, pas d'une meilleure lecture.
-
-La démo a été ajustée sur ces mêmes documents : le score serait sans doute plus bas sur des factures nouvelles.
 
 Aucun montant faux n'est passé inaperçu. Le test simule aussi une panne de l'IA, de fausses lectures et des
 validations frauduleuses. Tout est dans [docs/resultats.txt](docs/resultats.txt), erreurs comprises.
@@ -56,13 +62,14 @@ Une valeur lue par l'IA mais introuvable dans le PDF est effacée, jamais gardé
 
 ## Les limites
 
-- **Vingt documents, c'est peu.** Avec de vraies factures, plus variées, il y aura des erreurs. Un essai sur les vôtres est indispensable.
+- **Vingt-cinq documents, c'est peu.** Avec de vraies factures, plus variées, il y aura des erreurs. Un essai sur les vôtres est indispensable.
 - **Les scans et les photos ne sont pas lus.** Ils passent « à vérifier ». Il faut un PDF contenant du texte.
 - **L'alerte s'affiche dans la page de suivi**, il faut l'ouvrir. Aucun e-mail n'est envoyé.
 - **Une facture sans échéance lue ne déclenche pas d'alerte.** Elle est « à vérifier ».
 - **Un nom de fournisseur peut encore être mal lu.** S'il semble incomplet, la facture passe « à vérifier » avec le motif, parfois à tort, par exemple sous un slogan. Tous les cas ne sont pas repérés : comparez avec le PDF avant de valider.
 - **Un doublon ou un IBAN modifié n'est repéré que si le nom du fournisseur est lu de la même façon.** Sinon, l'IBAN est traité comme un premier IBAN, donc « à confirmer ».
 - **L'IBAN complet reste visible dans la table de n8n**, derrière votre compte.
+- **Un acompte déjà versé n'est pas déduit.** Le tableau montre le total TTC, pas le reste à payer.
 - **Une facture étrangère ou un avoir** demande une vérification à la main.
 - **Pas de mot de passe sur le formulaire ni sur le tableau.** Ils ne sont accessibles que depuis cet ordinateur ; il faudrait les protéger avant de les partager.
 - La page du formulaire charge une police chez Google et une icône chez n8n. Aucune facture n'est transmise.

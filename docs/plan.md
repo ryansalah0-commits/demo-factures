@@ -27,6 +27,7 @@
 3. `npm run test` : dépose les 10 PDF, compare, écrit `docs/resultats.txt`, erreurs comprises.
 4. README d'une page pour un non-développeur, avec limites et captures.
 5. Améliorations : RIB, erreurs silencieuses, délais et TVA, boutons, 10 nouvelles mises en page.
+6. Cinq factures jamais vues (21 à 25), lues une seule fois, résultat publié sans rien corriger.
 
 ## Date de référence des tests
 Les échéances des PDF sont fixes. Les tests simulent donc le 23/12/2026, sinon le résultat

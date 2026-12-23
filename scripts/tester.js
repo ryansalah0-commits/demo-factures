@@ -1,4 +1,4 @@
-// Dépose les 20 PDF dans un n8n jetable, compare le tableau aux valeurs attendues
+// Dépose les 25 PDF dans un n8n jetable, compare le tableau aux valeurs attendues
 // et écrit docs/resultats.txt, erreurs comprises. Un second n8n jetable simule une panne d'Ollama.
 // Les deux sont supprimés à la fin : le vrai tableau de suivi n'est jamais touché.
 import { execFile } from 'node:child_process';
@@ -117,7 +117,7 @@ async function testerDecisions(n8n) {
   const ibans = documents.filter((d) => d.modele).flatMap((d) => readFileSync(join(racine, 'factures/modeles', d.modele), 'utf8').match(/FR\d{2}(?: ?[A-Z0-9]){23}/g) ?? []).map((i) => i.replace(/ /g, ''));
   const garage = await ligne('12');
   const pages = [await (await fetch(`${n8n.adresse}/webhook/suivi`)).text(), JSON.stringify(await n8n.tableau()), (await ouvrirConfirmation(n8n, garage.id, 'valider')).html].map((t) => t.replace(/\s/g, ''));
-  noter('IBAN masqué partout, sauf les 4 derniers caractères', ibans.length === 4 && ibans.every((i) => pages.every((t) => !t.includes(i) && !t.includes(i.slice(-5)))) && pages[0].includes(`••••${garage.iban_fin}`));
+  noter('IBAN masqué partout, sauf les 4 derniers caractères', ibans.length === documents.filter((d) => d.attendu.iban_fin).length && ibans.every((i) => pages.every((t) => !t.includes(i) && !t.includes(i.slice(-5)))) && pages[0].includes(`••••${garage.iban_fin}`));
   noter('la page de suivi signale les échéances calculées', /calculée : 30 jours fin de mois/.test(await (await fetch(`${n8n.adresse}/webhook/suivi`)).text()));
   return essais;
 }
@@ -125,7 +125,7 @@ async function testerDecisions(n8n) {
 async function testerLecture() {
   const texte = [];
   let conformes = 0, champs = 0, decisions = ['ÉCART  non exécuté'];
-  const silencieuses = [], parSerie = { anciens: [0, 0], nouveaux: [0, 0] };
+  const silencieuses = [], parSerie = { anciens: [0, 0], nouveaux: [0, 0], inedites: [0, 0] };
   const n8n = await n8nJetable('demo-factures-test', 5679);
   try {
     await n8n.demarrer();
@@ -139,7 +139,7 @@ async function testerLecture() {
         ecarts = r.ecarts; champs += r.champsJustes;
         if (r.silencieuse) silencieuses.push(doc.fichier);
       } catch (e) { ecarts = [`erreur : ${e.message}`]; }
-      const serie = parSerie[doc.modele ? 'nouveaux' : 'anciens'];
+      const serie = parSerie[doc.serie ? 'inedites' : doc.modele ? 'nouveaux' : 'anciens'];
       serie[1]++;
       if (!ecarts.length) { conformes++; serie[0]++; }
       const duree = ((Date.now() - debut) / 1000).toFixed(1);
@@ -157,7 +157,7 @@ async function testerLecture() {
   const total = documents.length;
   const justes = decisions.filter((d) => d.startsWith('OK')).length;
   return { reussi: conformes === total && justes === decisions.length, texte, decisions, resume: [`Documents conformes : ${conformes} sur ${total}`,
-    `  dont les 10 premiers : ${parSerie.anciens.join(' sur ')} ; les 10 nouvelles mises en page : ${parSerie.nouveaux.join(' sur ')}`,
+    `  dont les 10 premiers : ${parSerie.anciens.join(' sur ')} ; les 10 mises en page suivantes : ${parSerie.nouveaux.join(' sur ')} ; les 5 dernières (21 à 25) : ${parSerie.inedites.join(' sur ')}`,
     `Champs exacts : ${champs} sur ${total * NB_CHAMPS} (un champ absent du PDF, ou d'un document refusé, doit rester vide)`,
     `Erreurs silencieuses (valeur fausse, sans statut « à vérifier ») : ${silencieuses.length}${silencieuses.length ? `, ${silencieuses.join(', ')}` : ''}`,
     `Valider et rejeter : ${justes} sur ${decisions.length}`] };
@@ -193,7 +193,7 @@ const rapport = ['RÉSULTATS DES TESTS', 'Fichier écrit par « npm run test ».
   `Exécuté le ${new Date().toLocaleString('fr-FR', { timeZone: 'Europe/Paris' })}, en ${Math.round((Date.now() - debut) / 1000)} s`,
   `n8n ${n8nVersion}, Ollama ${ollama}, modèle ${modele}`, `Date simulée pour les alertes : ${date_reference}`, '',
   ...lecture.resume, gardeFous.resume, `Panne d'Ollama : ${panne.reussi ? 'OK' : 'ÉCHEC'}`, '',
-  '--- LES 20 DOCUMENTS ---', ...lecture.texte, '', "--- PANNE D'OLLAMA ---", ...panne.texte, '',
+  `--- LES ${documents.length} DOCUMENTS ---`, ...lecture.texte, '', "--- PANNE D'OLLAMA ---", ...panne.texte, '',
   '--- VALIDER ET REJETER, DANS LA VRAIE PAGE ---', ...lecture.decisions, '',
   '--- GARDE-FOUS (fausses réponses du modèle, sans appel à Ollama) ---', ...gardeFous.texte, ''].join('\n');
 mkdirSync(join(racine, 'docs'), { recursive: true });

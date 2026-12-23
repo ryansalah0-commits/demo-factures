@@ -27,11 +27,12 @@ Tout tourne en local. Données 100 % fictives. Le plan détaillé est dans `docs
 - Si Ollama ne répond pas, la facture est conservée « en attente de lecture » et relue plus tard.
 
 ## Commandes
-- `npm run pdf` : régénère les 20 PDF depuis `factures/donnees.json` et `factures/modeles` (utilise Microsoft Edge).
+- `npm run pdf` : régénère les 25 PDF depuis `factures/donnees.json` et `factures/modeles` (utilise Microsoft Edge).
 - `npm run installer` : démarre n8n, importe et publie `workflows/factures.json`.
-- `npm run test` : lit les 20 PDF, essaie les boutons, simule une panne et de fausses lectures dans des n8n jetables, puis écrit `docs/resultats.txt`.
+- `npm run test` : lit les 25 PDF, essaie les boutons, simule une panne et de fausses lectures dans des n8n jetables, puis écrit `docs/resultats.txt`.
 
 ## À savoir
+- `docs/premier-passage.txt` garde le premier passage des factures 21 à 25 (4 sur 5) : ne jamais le modifier ni le remplacer.
 - Dans n8n, ne jamais écrire `}}` à l'intérieur d'une expression (JSON compris) : elle se ferme trop tôt.
 - La fonction `etatRib` existe dans deux nœuds, n8n ne partageant pas le code. Un test vérifie qu'elles sont identiques.
 - n8n autorise par défaut tous les sites à lire un webhook : garder « Allowed Origins » sur chaque webhook.
