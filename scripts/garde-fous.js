@@ -7,6 +7,7 @@ const JUSTE = { type_document: 'facture', fournisseur: 'Société Test', siret_f
   total_ht: '512,00 €', total_tva: '102,40 €', total_ttc: '614,40 €' };
 const A = 'FR229999900000DEMO000001100', B = 'FR729999900000DEMO000009900'; // IBAN fictifs, clé juste
 const avecIban = (iban) => `${PDF}IBAN : ${iban.match(/.{1,4}/g).join(' ')}\n`;
+const coupe = (haut, bas) => PDF.replace('Société Test\n', () => `${haut}\n${bas}\n`); // nom écrit sur deux lignes
 const delai = (texte) => [{ ...JUSTE, echeance: '', conditions_paiement: texte }, `${BASE}Paiement : ${texte}\n${TOTAUX}`];
 
 export function testerGardeFous(workflow) {
@@ -49,6 +50,14 @@ export function testerGardeFous(workflow) {
       ['notre nom comme fournisseur : refusé', () => juger({ ...JUSTE, fournisseur: 'Atelier Démo SARL' }, PDF), verifier('fournisseur')],
       ['notre nom sans « SARL », en majuscules : refusé', () => juger({ ...JUSTE, fournisseur: 'ATELIER DÉMO' }, PDF), verifier('fournisseur')],
       ['notre SIRET comme fournisseur : refusé', () => juger({ ...JUSTE, siret_fournisseur: '00000090000012' }, PDF), verifier('fournisseur')],
+      ['nom coupé en deux lignes : recollé', () => juger({ ...JUSTE, suite_fournisseur: 'Rivelle' }, coupe('Société Test', 'Rivelle')), (r) => r.fournisseur === 'Société Test Rivelle' && r.statut === 'à valider'],
+      ['nom coupé : un RIB modifié est quand même repéré', () => juger({ ...JUSTE, suite_fournisseur: 'Rivelle' }, coupe('Société Test', 'Rivelle') + avecIban(B).split('\n').at(-2), [autre(A, 'validée', { cle_fournisseur: 'societetestrivelle' })]), (r) => /^RIB modifié/.test(r.rib)],
+      ['suite inventée par le modèle : ignorée', () => juger({ ...JUSTE, suite_fournisseur: 'Rivelle' }, PDF), (r) => r.fournisseur === 'Société Test'],
+      ['suite écrite ailleurs dans le PDF : ignorée', () => juger({ ...JUSTE, suite_fournisseur: 'Rivelle' }, `${PDF}Rivelle\n`), (r) => r.fournisseur === 'Société Test'],
+      ['adresse prise pour la suite du nom : ignorée', () => juger({ ...JUSTE, suite_fournisseur: '9 chemin du Puits' }, coupe('Société Test', '9 chemin du Puits')), (r) => r.fournisseur === 'Société Test'],
+      ['nom tronqué au milieu d\'une ligne : à vérifier', () => juger({ ...JUSTE, fournisseur: 'Société' }, PDF), (r) => r.statut === 'à vérifier' && /nom peut-être incomplet/.test(r.motif)],
+      ['nom suivi de « SARL » : accepté', () => juger(JUSTE, PDF.replace('Société Test\n', 'Société Test SARL\n')), (r) => r.statut === 'à valider'],
+      ['notre nom coupé en deux lignes : refusé', () => juger({ ...JUSTE, fournisseur: 'Atelier', suite_fournisseur: 'Démo SARL' }, coupe('Atelier', 'Démo SARL')), verifier('fournisseur')],
       ['numéro de client pris pour le numéro : refusé', () => juger({ ...JUSTE, numero: 'C-88' }, PDF), verifier('numero')],
       ['numéro de commande pris pour le numéro : refusé', () => juger({ ...JUSTE, numero: 'K-77' }, PDF), verifier('numero')],
       ['tableau : numéro sous « N° facture » accepté', () => juger({ ...JUSTE, numero: 'T-9' }, PDF.replace('Numéro : T-1', 'N° facture N° client\nT-9 C-88')), (r) => r.numero === 'T-9'],

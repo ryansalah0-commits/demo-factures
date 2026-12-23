@@ -1,85 +1,79 @@
 RÉSULTATS DES TESTS
 Fichier écrit par « npm run test ». Ne pas modifier à la main.
 
-Exécuté le 23/12/2026 18:58:29, en 150 s
+Exécuté le 23/12/2026 19:49:50, en 152 s
 n8n 3.7.5, Ollama 0.40.25, modèle ministral-3:8b
 Date simulée pour les alertes : 2026-12-23
 
-Documents conformes : 17 sur 20
-  dont les 10 premiers : 10 sur 10 ; les 10 nouvelles mises en page : 7 sur 10
-Champs exacts : 176 sur 180 (un champ absent du PDF, ou d'un document refusé, doit rester vide)
-Erreurs silencieuses (valeur fausse, sans statut « à vérifier ») : 2, 11-garage-rouemoteur.pdf, 19-eau-fontaines-rivelle.pdf
+Documents conformes : 19 sur 20
+  dont les 10 premiers : 10 sur 10 ; les 10 nouvelles mises en page : 9 sur 10
+Champs exacts : 179 sur 180 (un champ absent du PDF, ou d'un document refusé, doit rester vide)
+Erreurs silencieuses (valeur fausse, sans statut « à vérifier ») : 1, 11-garage-rouemoteur.pdf
 Valider et rejeter : 12 sur 12
-Garde-fous : 37 sur 37
+Garde-fous : 45 sur 45
 Panne d'Ollama : OK
 
 --- LES 20 DOCUMENTS ---
-OK     01-papeterie-lumineuse.pdf (6.9 s)
+OK     01-papeterie-lumineuse.pdf (4.2 s)
        cas    : facture correcte
        obtenu : à valider
-OK     02-electricite-fauxbourg.pdf (3.4 s)
+OK     02-electricite-fauxbourg.pdf (4.2 s)
        cas    : facture correcte, échéance dans 5 jours
        obtenu : à valider [ALERTE échéance]
-OK     03-cafe-grain-dessai.pdf (4.0 s)
+OK     03-cafe-grain-dessai.pdf (4.2 s)
        cas    : facture correcte, échéance dans 7 jours pile (pas d'alerte)
        obtenu : à valider
-OK     04-nettoyage-clairbois.pdf (6.2 s)
+OK     04-nettoyage-clairbois.pdf (4.1 s)
        cas    : facture correcte
        obtenu : à valider
-OK     05-traiteur-table-fictive.pdf (5.6 s)
+OK     05-traiteur-table-fictive.pdf (3.5 s)
        cas    : facture correcte, deux taux de TVA, échéance dépassée
        obtenu : à valider [ALERTE échéance]
-OK     06-hebergement-nuage-exemple.pdf (6.2 s)
+OK     06-hebergement-nuage-exemple.pdf (4.1 s)
        cas    : facture correcte, dates ISO et point décimal
        obtenu : à valider
-OK     07-nettoyage-clairbois-renvoi.pdf (5.6 s)
+OK     07-nettoyage-clairbois-renvoi.pdf (4.0 s)
        cas    : doublon de 04
        obtenu : à vérifier, doublon : même fournisseur et même numéro que « 04-nettoyage-clairbois.pdf »
-OK     08-imprimerie-bellepage.pdf (5.6 s)
+OK     08-imprimerie-bellepage.pdf (3.5 s)
        cas    : total faux : 512,00 + 102,40 = 614,40, le PDF affiche 641,40
        obtenu : à vérifier, total incohérent : HT + TVA = 614,40, TTC lu = 641,40 [ALERTE échéance]
-OK     09-plomberie-duflot-demo.pdf (6.3 s)
+OK     09-plomberie-duflot-demo.pdf (3.5 s)
        cas    : sans échéance
        obtenu : à vérifier, échéance : champ manquant
-OK     10-menuiserie-boisfictif.pdf (4.0 s)
+OK     10-menuiserie-boisfictif.pdf (4.1 s)
        cas    : pas une facture : un devis, avec des montants cohérents pour piéger la lecture
        obtenu : à vérifier, pas une facture (document lu comme : devis)
-ÉCART  11-garage-rouemoteur.pdf (3.4 s)
+ÉCART  11-garage-rouemoteur.pdf (4.0 s)
        cas    : bandeau et tableaux ; premier IBAN de ce fournisseur, ensuite validé par le test
        obtenu : à confirmer, premier IBAN de ce fournisseur : à confirmer
        >> fournisseur : attendu "Garage Rouemoteur", obtenu "GARAGE ROUEMOTEUR"
        puis   : validation dans la page de suivi (HTTP 200)
-OK     12-garage-rouemoteur-rib.pdf (3.4 s)
+OK     12-garage-rouemoteur-rib.pdf (4.0 s)
        cas    : courrier ; même fournisseur, RIB modifié
        obtenu : à vérifier, RIB modifié : finit par 9900, le dernier validé finit par 1100
-OK     13-lila-pixel-graphisme.pdf (3.4 s)
+OK     13-lila-pixel-graphisme.pdf (3.5 s)
        cas    : sans TVA (art. 293 B), paiement à réception, année sur 2 chiffres
        obtenu : à valider [ALERTE échéance]
-OK     14-fournitures-zenith.pdf (3.4 s)
+OK     14-fournitures-zenith.pdf (3.5 s)
        cas    : 2 pages, 44 lignes, sous-total reporté ; 30 jours fin de mois
        obtenu : à confirmer, premier IBAN de ce fournisseur : à confirmer
-ÉCART  15-transports-gravier-blanc.pdf (4.0 s)
+OK     15-transports-gravier-blanc.pdf (4.0 s)
        cas    : 3 pages, totaux en page 1 et annexes ; 30 jours
-       obtenu : à vérifier, échéance : valeur absente du PDF, écartée
-       >> statut : attendu "à valider", obtenu "à vérifier"
-       >> motif : attendu « aucun » seul, obtenu « échéance : valeur absente du PDF, écartée »
-       >> alerte : attendu true, obtenu false
-       >> echeance : attendu "2026-12-27", obtenu null
-       >> échéance calculée : attendu true, obtenu false
-OK     16-boulangerie-mie-factice.pdf (0.6 s)
+       obtenu : à valider [ALERTE échéance]
+OK     16-boulangerie-mie-factice.pdf (0.7 s)
        cas    : scan : une image, sans texte
        obtenu : à vérifier, PDF illisible ou scanné : aucun texte trouvé
-OK     17-papeterie-lumineuse-avoir.pdf (3.4 s)
+OK     17-papeterie-lumineuse-avoir.pdf (3.5 s)
        cas    : avoir, montants négatifs
        obtenu : à vérifier, pas une facture (document lu comme : avoir)
-OK     18-securite-vigie-plus.pdf (3.4 s)
+OK     18-securite-vigie-plus.pdf (4.1 s)
        cas    : client en gros en haut, fournisseur en petit en bas de page
        obtenu : à confirmer, premier IBAN de ce fournisseur : à confirmer
-ÉCART  19-eau-fontaines-rivelle.pdf (3.5 s)
+OK     19-eau-fontaines-rivelle.pdf (4.1 s)
        cas    : paysage, numéros de client et de commande bien visibles, milliers avec un point
        obtenu : à valider
-       >> fournisseur : attendu "Eau & Fontaines Rivelle", obtenu "Eau & Fontaines"
-OK     20-quincaillerie-boulonneau.pdf (3.4 s)
+OK     20-quincaillerie-boulonneau.pdf (3.5 s)
        cas    : ticket étroit, en majuscules sans accents
        obtenu : à valider [ALERTE échéance]
 
@@ -128,6 +122,14 @@ OK     le contrôle du RIB est identique dans les deux nœuds
 OK     notre nom comme fournisseur : refusé (fournisseur : c'est le nom de votre entreprise, écarté)
 OK     notre nom sans « SARL », en majuscules : refusé (fournisseur : c'est le nom de votre entreprise, écarté)
 OK     notre SIRET comme fournisseur : refusé (fournisseur : c'est le SIRET de votre entreprise, écarté)
+OK     nom coupé en deux lignes : recollé
+OK     nom coupé : un RIB modifié est quand même repéré (RIB modifié : finit par 9900, le dernier validé finit par 1100)
+OK     suite inventée par le modèle : ignorée
+OK     suite écrite ailleurs dans le PDF : ignorée
+OK     adresse prise pour la suite du nom : ignorée
+OK     nom tronqué au milieu d'une ligne : à vérifier (fournisseur : nom peut-être incomplet)
+OK     nom suivi de « SARL » : accepté
+OK     notre nom coupé en deux lignes : refusé (fournisseur : c'est le nom de votre entreprise, écarté)
 OK     numéro de client pris pour le numéro : refusé (numéro : pas de libellé de facture à côté (numéro de client ou de commande ?), écarté)
 OK     numéro de commande pris pour le numéro : refusé (numéro : pas de libellé de facture à côté (numéro de client ou de commande ?), écarté)
 OK     tableau : numéro sous « N° facture » accepté

@@ -38,12 +38,13 @@ Une échéance écrite « à réception », « 30 jours » ou « 30 jours fin de
 ## Est-ce fiable ?
 
 Le test dépose 20 documents fictifs, dont des pièges : doublon, total faux, échéance absente, devis, avoir,
-scan, IBAN modifié. Au passage du 23/12/2026, **17 sur 20 ont donné exactement le résultat attendu** :
-10 sur 10 pour les premiers, 7 sur 10 pour les nouvelles mises en page. Les trois écarts :
+scan, IBAN modifié. Au passage du 23/12/2026, **19 sur 20 ont donné exactement le résultat attendu**.
+Le seul écart est sans conséquence : le fournisseur « Garage Rouemoteur » est noté « GARAGE ROUEMOTEUR », comme
+imprimé sur sa facture.
 
-- **Facture de 3 pages :** l'IA a inventé une échéance. Le contrôle l'a écartée et la facture est passée « à vérifier ».
-- **Nom coupé :** « Eau & Fontaines » au lieu de « Eau & Fontaines Rivelle », **sans avertissement**. C'est l'erreur la plus gênante : il faut comparer avec le PDF avant de valider.
-- **Majuscules :** « GARAGE ROUEMOTEUR », comme imprimé, au lieu de « Garage Rouemoteur ». Sans conséquence.
+Au passage précédent, 17 sur 20 étaient conformes. Un nom de fournisseur coupé en deux lignes était mal lu sans
+avertissement, et une échéance avait été inventée par l'IA, puis écartée par le contrôle. La consigne donnée à l'IA
+et les contrôles ont été corrigés sur ces mêmes documents : le score serait sans doute plus bas sur des factures nouvelles.
 
 Aucun montant faux n'est passé inaperçu. Le test simule aussi une panne de l'IA, de fausses lectures et des
 validations frauduleuses. Tout est dans [docs/resultats.txt](docs/resultats.txt), erreurs comprises.
@@ -56,6 +57,7 @@ Une valeur lue par l'IA mais introuvable dans le PDF est effacée, jamais gardé
 - **Les scans et les photos ne sont pas lus.** Ils passent « à vérifier ». Il faut un PDF contenant du texte.
 - **L'alerte s'affiche dans la page de suivi**, il faut l'ouvrir. Aucun e-mail n'est envoyé.
 - **Une facture sans échéance lue ne déclenche pas d'alerte.** Elle est « à vérifier ».
+- **Un nom de fournisseur peut encore être mal lu sans avertissement**, surtout s'il est écrit sur deux lignes. Comparez avec le PDF avant de valider.
 - **Un doublon ou un IBAN modifié n'est repéré que si le nom du fournisseur est lu de la même façon.** Sinon, l'IBAN est traité comme un premier IBAN, donc « à confirmer ».
 - **L'IBAN complet reste visible dans la table de n8n**, derrière votre compte.
 - **Une facture étrangère ou un avoir** demande une vérification à la main.
