@@ -1,23 +1,23 @@
 RÉSULTATS DES TESTS
 Fichier écrit par « npm run test ». Ne pas modifier à la main.
 
-Exécuté le 23/12/2026 21:17:26, en 150 s
+Exécuté le 23/12/2026 21:28:51, en 150 s
 n8n 3.7.5, Ollama 0.40.25, modèle ministral-3:8b
 Date simulée pour les alertes : 2026-12-23
 
-Documents conformes : 24 sur 25
-  dont les 10 premiers : 10 sur 10 ; les 10 mises en page suivantes : 10 sur 10 ; les 5 dernières (21 à 25) : 4 sur 5
-Champs exacts : 224 sur 225 (un champ absent du PDF, ou d'un document refusé, doit rester vide)
+Documents conformes : 25 sur 25
+  dont les 10 premiers : 10 sur 10 ; les 10 mises en page suivantes : 10 sur 10 ; les 5 dernières (21 à 25) : 5 sur 5
+Champs exacts : 225 sur 225 (un champ absent du PDF, ou d'un document refusé, doit rester vide)
 Erreurs silencieuses (valeur fausse, sans statut « à vérifier ») : 0
 Valider et rejeter : 12 sur 12
-Garde-fous : 48 sur 48
+Garde-fous : 52 sur 52
 Panne d'Ollama : OK
 
 --- LES 25 DOCUMENTS ---
-OK     01-papeterie-lumineuse.pdf (13.6 s)
+OK     01-papeterie-lumineuse.pdf (13.1 s)
        cas    : facture correcte
        obtenu : à valider
-OK     02-electricite-fauxbourg.pdf (3.9 s)
+OK     02-electricite-fauxbourg.pdf (4.0 s)
        cas    : facture correcte, échéance dans 5 jours
        obtenu : à valider [ALERTE échéance]
 OK     03-cafe-grain-dessai.pdf (4.0 s)
@@ -60,10 +60,10 @@ OK     14-fournitures-zenith.pdf (7.9 s)
 OK     15-transports-gravier-blanc.pdf (11.8 s)
        cas    : 3 pages, totaux en page 1 et annexes ; 30 jours
        obtenu : à valider [ALERTE échéance]
-OK     16-boulangerie-mie-factice.pdf (0.6 s)
+OK     16-boulangerie-mie-factice.pdf (0.7 s)
        cas    : scan : une image, sans texte
        obtenu : à vérifier, PDF illisible ou scanné : aucun texte trouvé
-OK     17-papeterie-lumineuse-avoir.pdf (3.4 s)
+OK     17-papeterie-lumineuse-avoir.pdf (3.5 s)
        cas    : avoir, montants négatifs
        obtenu : à vérifier, pas une facture (document lu comme : avoir)
 OK     18-securite-vigie-plus.pdf (4.0 s)
@@ -72,7 +72,7 @@ OK     18-securite-vigie-plus.pdf (4.0 s)
 OK     19-eau-fontaines-rivelle.pdf (4.0 s)
        cas    : paysage, numéros de client et de commande bien visibles, milliers avec un point
        obtenu : à valider
-OK     20-quincaillerie-boulonneau.pdf (3.4 s)
+OK     20-quincaillerie-boulonneau.pdf (3.5 s)
        cas    : ticket étroit, en majuscules sans accents
        obtenu : à valider [ALERTE échéance]
 OK     21-telecom-fil-invente.pdf (4.6 s)
@@ -84,20 +84,17 @@ OK     22-cabinet-chiffres-imaginaires.pdf (4.6 s)
 OK     23-peinture-arc-en-toc.pdf (4.0 s)
        cas    : chantier, deux taux de TVA, numéro de devis, 45 jours
        obtenu : à valider
-ÉCART  24-location-outils-factices.pdf (4.1 s)
+OK     24-location-outils-factices.pdf (4.0 s)
        cas    : tout en tableaux, remise de 10 %
-       obtenu : à vérifier, numéro : pas de libellé de facture à côté (numéro de client ou de commande ?), écarté ; premier IBAN de ce fournisseur : à confirmer
-       >> statut : attendu "à confirmer", obtenu "à vérifier"
-       >> motif : attendu « premier IBAN » seul, obtenu « numéro : pas de libellé de facture à côté (numéro de client ou de commande ?), écarté ; premier IBAN de ce fournisseur : à confirmer »
-       >> numero : attendu "LOF-20931", obtenu null
-OK     25-fleuriste-petales-de-papier.pdf (3.5 s)
+       obtenu : à confirmer, premier IBAN de ce fournisseur : à confirmer
+OK     25-fleuriste-petales-de-papier.pdf (3.4 s)
        cas    : petit format, à réception
        obtenu : à valider [ALERTE échéance]
 
 --- PANNE D'OLLAMA ---
 Pendant la panne : en attente de lecture, modèle indisponible : facture conservée, nouvel essai automatique (détail : connect ECONNREFUSED 127.0.0.1:11434)
 PDF conservés sur le disque : 1 sur 1
-Après la panne : à valider, relue sans intervention en 113 s
+Après la panne : à valider, relue sans intervention en 112 s
 
 --- VALIDER ET REJETER, DANS LA VRAIE PAGE ---
 OK     ouvrir le lien « Valider » ne modifie rien
@@ -153,6 +150,10 @@ OK     notre nom coupé en deux lignes : refusé (fournisseur : c'est le nom de 
 OK     numéro de client pris pour le numéro : refusé (numéro : pas de libellé de facture à côté (numéro de client ou de commande ?), écarté)
 OK     numéro de commande pris pour le numéro : refusé (numéro : pas de libellé de facture à côté (numéro de client ou de commande ?), écarté)
 OK     tableau : numéro sous « N° facture » accepté
+OK     tableau : « Date » et « Échéance » en deux colonnes, numéro accepté
+OK     même tableau : code client refusé (numéro : pas de libellé de facture à côté (numéro de client ou de commande ?), écarté)
+OK     tableau : « Date échéance » en une colonne, numéro accepté
+OK     tableau : une valeur de trop, colonne incertaine, numéro refusé (numéro : pas de libellé de facture à côté (numéro de client ou de commande ?), écarté)
 OK     tableau : numéro sous « N° client » refusé (numéro : pas de libellé de facture à côté (numéro de client ou de commande ?), écarté)
 3. TVA, délais, dates
 OK     art. 293 B : TVA à 0, signalée

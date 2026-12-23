@@ -37,14 +37,16 @@ Une échéance écrite « à réception », « 30 jours » ou « 30 jours fin de
 
 ## Est-ce fiable ?
 
-Le test dépose 25 documents fictifs. Au passage du 23/12/2026, **24 sur 25 ont donné le résultat attendu**.
+Le test dépose 25 documents fictifs. Au passage du 23/12/2026, **les 25 ont donné le résultat attendu**,
+après corrections.
 
 **Le chiffre le plus parlant : 4 sur 5 sur des factures jamais vues.** Les factures 21 à 25 ont été créées après
-les réglages, avec leurs valeurs attendues écrites d'avance, puis lues une seule fois. Rien n'a été retouché ensuite :
-le premier passage est gardé dans [docs/premier-passage.txt](docs/premier-passage.txt).
+les réglages, avec leurs valeurs attendues écrites d'avance. Leur premier passage, avant toute correction, est gardé dans [docs/premier-passage.txt](docs/premier-passage.txt).
 
-- **L'écart :** sur la facture 24, tout en tableaux, le contrôle a écarté le bon numéro parce qu'il n'a pas su
-  l'associer à sa colonne. La facture est passée « à vérifier », avec le motif : aucune valeur fausse n'a été gardée.
+- **L'écart :** sur la facture 24, tout en tableaux, le contrôle avait écarté le bon numéro parce qu'il n'avait pas su
+  l'associer à sa colonne. La facture était passée « à vérifier », avec le motif : aucune valeur fausse n'avait été gardée.
+- **Corrigé depuis :** la facture 24 est maintenant bien lue. Ces 5 factures ne sont donc plus « jamais vues », et c'est
+  le 4 sur 5 qu'il faut retenir.
 - **À savoir :** ces 5 factures ont été écrites par l'auteur de la démo. De vraies factures seront plus variées.
 
 **Les 20 premières** contiennent des pièges : doublon, total faux, échéance absente, devis, avoir, scan, IBAN modifié.

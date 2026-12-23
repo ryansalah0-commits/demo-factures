@@ -8,6 +8,7 @@ const JUSTE = { type_document: 'facture', fournisseur: 'Société Test', siret_f
 const A = 'FR229999900000DEMO000001100', B = 'FR729999900000DEMO000009900'; // IBAN fictifs, clé juste
 const avecIban = (iban) => `${PDF}IBAN : ${iban.match(/.{1,4}/g).join(' ')}\n`;
 const coupe = (haut, bas) => PDF.replace('Société Test\n', () => `${haut}\n${bas}\n`); // nom écrit sur deux lignes
+const tableau = (titres, valeurs) => PDF.replace('Numéro : T-1', () => `${titres}\n${valeurs}`); // libellés sur une ligne, valeurs dessous
 const delai = (texte) => [{ ...JUSTE, echeance: '', conditions_paiement: texte }, `${BASE}Paiement : ${texte}\n${TOTAUX}`];
 
 export function testerGardeFous(workflow) {
@@ -64,6 +65,10 @@ export function testerGardeFous(workflow) {
       ['numéro de client pris pour le numéro : refusé', () => juger({ ...JUSTE, numero: 'C-88' }, PDF), verifier('numero')],
       ['numéro de commande pris pour le numéro : refusé', () => juger({ ...JUSTE, numero: 'K-77' }, PDF), verifier('numero')],
       ['tableau : numéro sous « N° facture » accepté', () => juger({ ...JUSTE, numero: 'T-9' }, PDF.replace('Numéro : T-1', 'N° facture N° client\nT-9 C-88')), (r) => r.numero === 'T-9'],
+      ['tableau : « Date » et « Échéance » en deux colonnes, numéro accepté', () => juger({ ...JUSTE, numero: 'T-9' }, tableau('Facture Date Échéance Code client', 'T-9 18/12/2026 17/01/2027 C-88')), (r) => r.numero === 'T-9' && r.statut === 'à valider'],
+      ['même tableau : code client refusé', () => juger({ ...JUSTE, numero: 'C-88' }, tableau('Facture Date Échéance Code client', 'T-9 18/12/2026 17/01/2027 C-88')), verifier('numero')],
+      ['tableau : « Date échéance » en une colonne, numéro accepté', () => juger({ ...JUSTE, numero: 'T-9' }, tableau('N° client Date échéance N° facture', 'C-88 17/01/2027 T-9')), (r) => r.numero === 'T-9'],
+      ['tableau : une valeur de trop, colonne incertaine, numéro refusé', () => juger({ ...JUSTE, numero: 'T-9' }, tableau('Facture Date Échéance Code client', 'T-9 18/12/2026 17/01/2027 C-88 Lyon')), verifier('numero')],
       ['tableau : numéro sous « N° client » refusé', () => juger({ ...JUSTE, numero: 'C-88' }, PDF.replace('Numéro : T-1', 'N° facture N° client\nT-9 C-88')), verifier('numero')],
     ],
     '3. TVA, délais, dates': [
