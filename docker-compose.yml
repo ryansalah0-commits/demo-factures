@@ -19,8 +19,9 @@ services:
       - ${DOSSIER_DEPOTS:-./depots}:/home/node/.n8n-files # copie de chaque PDF déposé
       - ./workflows:/workflows:ro
     healthcheck:
-      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:5678/healthz || exit 1"]
-      interval: 5s
+      # « readiness » attend que la base soit prête. « /healthz » répond trop tôt et fait échouer l'import.
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:5678/healthz/readiness || exit 1"]
+      interval: 3s
       timeout: 5s
       retries: 30
 volumes:

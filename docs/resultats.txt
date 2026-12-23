@@ -1,7 +1,7 @@
 RÉSULTATS DES TESTS
 Fichier écrit par « npm run test ». Ne pas modifier à la main.
 
-Exécuté le 23/12/2026 18:04:39, en 150 s
+Exécuté le 23/12/2026 18:35:04, en 150 s
 n8n 3.7.5, Ollama 0.40.25, modèle ministral-3:8b
 Date simulée pour les alertes : 2026-12-23
 
@@ -11,7 +11,7 @@ Garde-fous : 7 sur 7
 Panne d'Ollama : OK
 
 --- LES 10 DOCUMENTS ---
-OK     01-papeterie-lumineuse.pdf (2.9 s)
+OK     01-papeterie-lumineuse.pdf (13.4 s)
        cas    : facture correcte
        obtenu : à valider
 OK     02-electricite-fauxbourg.pdf (2.8 s)
@@ -23,7 +23,7 @@ OK     03-cafe-grain-dessai.pdf (2.8 s)
 OK     04-nettoyage-clairbois.pdf (2.8 s)
        cas    : facture correcte
        obtenu : à valider
-OK     05-traiteur-table-fictive.pdf (2.3 s)
+OK     05-traiteur-table-fictive.pdf (2.8 s)
        cas    : facture correcte, deux taux de TVA, échéance dépassée
        obtenu : à valider [ALERTE échéance]
 OK     06-hebergement-nuage-exemple.pdf (2.8 s)
@@ -32,20 +32,20 @@ OK     06-hebergement-nuage-exemple.pdf (2.8 s)
 OK     07-nettoyage-clairbois-renvoi.pdf (2.8 s)
        cas    : doublon de 04
        obtenu : à vérifier, doublon : même fournisseur et même numéro que « 04-nettoyage-clairbois.pdf »
-OK     08-imprimerie-bellepage.pdf (2.2 s)
+OK     08-imprimerie-bellepage.pdf (2.8 s)
        cas    : total faux : 512,00 + 102,40 = 614,40, le PDF affiche 641,40
        obtenu : à vérifier, total incohérent : HT + TVA = 614,40, TTC lu = 641,40 [ALERTE échéance]
-OK     09-plomberie-duflot-demo.pdf (2.3 s)
+OK     09-plomberie-duflot-demo.pdf (2.8 s)
        cas    : sans échéance
        obtenu : à vérifier, échéance : champ manquant
-OK     10-menuiserie-boisfictif.pdf (2.8 s)
+OK     10-menuiserie-boisfictif.pdf (3.4 s)
        cas    : pas une facture : un devis, avec des montants cohérents pour piéger la lecture
        obtenu : à vérifier, pas une facture (document lu comme : devis)
 
 --- PANNE D'OLLAMA ---
 Pendant la panne : en attente de lecture, modèle indisponible : facture conservée, nouvel essai automatique (détail : connect ECONNREFUSED 127.0.0.1:11434)
 PDF conservés sur le disque : 1 sur 1
-Après la panne : à valider, relue sans intervention en 112 s
+Après la panne : à valider, relue sans intervention en 111 s
 
 --- GARDE-FOUS (fausses réponses du modèle, sans appel à Ollama) ---
 OK     lecture juste : acceptée

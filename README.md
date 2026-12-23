@@ -48,7 +48,7 @@ Une valeur lue par l'IA mais introuvable dans le PDF est effacée, jamais gardé
 Il faut [Docker](https://www.docker.com/products/docker-desktop/), [Node.js](https://nodejs.org) et [Ollama](https://ollama.com/download). Testé sous Windows 11 uniquement.
 
 1. Télécharger l'IA (6 Go) : `ollama pull ministral-3:8b`
-2. Dans le dossier du projet : `npm run installer` (en cas d'échec, relancer la même commande)
+2. Dans le dossier du projet : `npm run installer`
 3. Attendre une vingtaine de secondes, puis déposer un PDF du dossier `factures` : <http://localhost:5678/form/depot-facture>
 4. Ouvrir le tableau : <http://localhost:5678/webhook/suivi>
 
