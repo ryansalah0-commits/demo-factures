@@ -38,13 +38,16 @@ Une échéance écrite « à réception », « 30 jours » ou « 30 jours fin de
 ## Est-ce fiable ?
 
 Le test dépose 20 documents fictifs, dont des pièges : doublon, total faux, échéance absente, devis, avoir,
-scan, IBAN modifié. Au passage du 23/12/2026, **19 sur 20 ont donné exactement le résultat attendu**.
-Le seul écart est sans conséquence : le fournisseur « Garage Rouemoteur » est noté « GARAGE ROUEMOTEUR », comme
-imprimé sur sa facture.
+scan, IBAN modifié. Au passage du 23/12/2026, **les 20 ont donné le résultat attendu**.
 
-Avant corrections, 17 sur 20 étaient conformes. Un nom de fournisseur coupé en deux lignes était mal lu sans
-avertissement, et une échéance avait été inventée par l'IA, puis écartée par le contrôle. La consigne donnée à l'IA
-et les contrôles ont été corrigés sur ces mêmes documents : le score serait sans doute plus bas sur des factures nouvelles.
+Ce score est à lire avec prudence. Au départ, 17 sur 20 étaient conformes :
+
+- **Deux vraies erreurs de lecture**, corrigées dans la démo : un nom de fournisseur coupé en deux lignes, lu
+  sans avertissement, et une échéance inventée par l'IA, que le contrôle avait écartée.
+- **Une erreur dans le test lui-même :** la valeur attendue était « Garage Rouemoteur », alors que la facture affiche
+  « GARAGE ROUEMOTEUR ». Cette valeur a été corrigée. Le 20ᵉ document conforme vient de là, pas d'une meilleure lecture.
+
+La démo a été ajustée sur ces mêmes documents : le score serait sans doute plus bas sur des factures nouvelles.
 
 Aucun montant faux n'est passé inaperçu. Le test simule aussi une panne de l'IA, de fausses lectures et des
 validations frauduleuses. Tout est dans [docs/resultats.txt](docs/resultats.txt), erreurs comprises.
