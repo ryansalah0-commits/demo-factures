@@ -20,6 +20,7 @@ Tout tourne en local. Données 100 % fictives. Le plan détaillé est dans `docs
 - Aucun paiement ni envoi : seul un humain valide une facture.
 - IBAN : cherché dans le texte sans le modèle, clé vérifiée, comparé au dernier IBAN validé par un humain.
   Différent : « à vérifier, RIB modifié ». Premier : « à confirmer ». Jamais appris d'une facture non validée.
+  IBAN habituel absent, mots bancaires sans IBAN valide, ou changement annoncé : « à vérifier ».
   À l'écran, seuls les 4 derniers caractères.
 - Notre entreprise (nœud « Réglages ») n'est jamais le fournisseur. Le numéro doit suivre un libellé de facture.
 - Une échéance calculée est toujours signalée. TVA à 0 seulement avec la mention « art. 293 B ».

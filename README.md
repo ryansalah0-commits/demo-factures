@@ -22,14 +22,16 @@ Vos factures ne partent pas sur Internet. Toutes les sociétés et tous les mont
 |---|---|
 | à valider | Les contrôles sont passés. À vous de donner votre accord. |
 | à confirmer | Premier IBAN reçu de ce fournisseur : vérifiez-le avec lui avant de valider. |
-| à vérifier | Total faux, information manquante, doublon, IBAN modifié, ou document qui n'est pas une facture. |
+| à vérifier | Total faux, information manquante, doublon, IBAN modifié, absent ou illisible, changement de RIB annoncé, ou document qui n'est pas une facture. |
 | en attente de lecture | L'IA est indisponible. La facture est conservée et sera relue automatiquement. |
 | validée, rejetée | Votre décision, prise avec les boutons du tableau. |
 | payée | À poser à la main dans n8n. Arrête l'alerte. |
 
 **3. Vous validez ou rejetez**, après une page de confirmation. Un simple lien ne peut rien modifier.
 Si l'IBAN d'un fournisseur change, la facture est bloquée : c'est une fraude courante. La comparaison se
-fait avec le dernier IBAN que vous avez validé. Seuls ses 4 derniers caractères sont affichés.
+fait avec le dernier IBAN que vous avez validé. Elle est aussi bloquée si cet IBAN habituel manque, si la facture
+parle de virement ou de RIB sans IBAN valide, ou si elle annonce un changement de coordonnées bancaires.
+À l'écran, seuls les 4 derniers caractères d'un IBAN sont affichés.
 
 ![Confirmation avec RIB modifié](docs/captures/5-confirmation.png)
 
@@ -37,8 +39,9 @@ Une échéance écrite « à réception », « 30 jours » ou « 30 jours fin de
 
 ## Est-ce fiable ?
 
-Le test dépose 25 documents fictifs. Au passage du 23/12/2026, **les 25 ont donné le résultat attendu**,
-après corrections.
+Le test dépose 25 documents fictifs. Au passage du 24/12/2026, **24 sur 25 ont donné le résultat attendu**.
+Le seul écart est une fausse alerte : la facture 23 est bien lue, mais elle propose un paiement « par chèque ou virement »
+sans donner d'IBAN. Elle passe donc « à vérifier » depuis que le contrôle du RIB est plus strict. C'est voulu.
 
 **Le chiffre le plus parlant : 4 sur 5 sur des factures jamais vues.** Les factures 21 à 25 ont été créées après
 les réglages, avec leurs valeurs attendues écrites d'avance. Leur premier passage, avant toute correction, est gardé dans [docs/premier-passage.txt](docs/premier-passage.txt).
@@ -71,6 +74,11 @@ Une valeur lue par l'IA mais introuvable dans le PDF est effacée, jamais gardé
 - **Un nom de fournisseur peut encore être mal lu.** S'il semble incomplet, la facture passe « à vérifier » avec le motif, parfois à tort, par exemple sous un slogan. Tous les cas ne sont pas repérés : comparez avec le PDF avant de valider.
 - **Un doublon ou un IBAN modifié n'est repéré que si le nom du fournisseur est lu de la même façon.** Sinon, l'IBAN est traité comme un premier IBAN, donc « à confirmer ».
 - **L'IBAN complet reste visible dans la table de n8n**, derrière votre compte.
+- **Le contrôle du RIB donne de fausses alertes.** Une facture passe « à vérifier » si elle contient, sans IBAN, « règlement par virement »,
+  « acompte reçu par virement », « compte n° 123 » ou « frais de tenue de compte ». C'est aussi le cas avec un IBAN connu et la phrase
+  « en cas de changement de vos coordonnées, prévenez-nous », ou si un fournisseur au RIB déjà validé n'écrit pas son IBAN.
+- **Le contrôle du RIB peut encore être contourné.** Si l'IBAN habituel est présent, un second numéro de compte illisible ou à l'ancien
+  format, ajouté sans annoncer de changement, n'est pas signalé. Avant de payer, comparez toujours avec l'IBAN que vous connaissez.
 - **Un acompte déjà versé n'est pas déduit.** Le tableau montre le total TTC, pas le reste à payer.
 - **Une facture étrangère ou un avoir** demande une vérification à la main.
 - **Pas de mot de passe sur le formulaire ni sur le tableau.** Ils ne sont accessibles que depuis cet ordinateur ; il faudrait les protéger avant de les partager.

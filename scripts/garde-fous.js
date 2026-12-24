@@ -6,6 +6,8 @@ const PDF = `${BASE}Échéance : 17/01/2027\n${TOTAUX}`;
 const JUSTE = { type_document: 'facture', fournisseur: 'Société Test', siret_fournisseur: '000 000 050 00050', numero: 'T-1', date: '18/12/2026', echeance: '17/01/2027', conditions_paiement: '',
   total_ht: '512,00 €', total_tva: '102,40 €', total_ttc: '614,40 €' };
 const A = 'FR229999900000DEMO000001100', B = 'FR729999900000DEMO000009900'; // IBAN fictifs, clé juste
+const LT = 'LT119999900000000033'; // IBAN lituanien fictif, clé juste
+const connu = [{ id: 1, fichier: 'autre.pdf', numero: 'X-1', cle_fournisseur: 'societetest', iban: A, statut: 'validée', updatedAt: '2026-12-01T10:00:00Z' }]; // le fournisseur a déjà un IBAN validé
 const avecIban = (iban) => `${PDF}IBAN : ${iban.match(/.{1,4}/g).join(' ')}\n`;
 const coupe = (haut, bas) => PDF.replace('Société Test\n', () => `${haut}\n${bas}\n`); // nom écrit sur deux lignes
 const tableau = (titres, valeurs) => PDF.replace('Numéro : T-1', () => `${titres}\n${valeurs}`); // libellés sur une ligne, valeurs dessous
@@ -45,6 +47,22 @@ export function testerGardeFous(workflow) {
       ...['à valider', 'à confirmer', 'à vérifier', 'rejetée'].map((s) => [`IBAN vu sur une facture « ${s} » : pas appris`, () => juger(JUSTE, avecIban(A), [autre(A, s)]), (r) => r.statut === 'à confirmer']),
       ['c\'est le dernier IBAN validé qui compte', () => juger(JUSTE, avecIban(A), [autre(A, 'validée', { decide_le: '2026-11-01T10:00:00Z' }), autre(B, 'validée', { id: 2, decide_le: '2026-12-01T10:00:00Z' })]), (r) => /^RIB modifié/.test(r.rib)],
       ['valider une facture met à jour l\'état des autres', () => lancer('État des factures', {}, [autre(A, 'validée'), autre(B, 'à confirmer', { id: 2, motif: '' })])[1], (r) => r.statut === 'à vérifier' && /^RIB modifié/.test(r.motif)],
+      ['IBAN habituel absent de la facture : à vérifier', () => juger(JUSTE, PDF, connu), (r) => r.statut === 'à vérifier' && r.rib === 'IBAN habituel absent ou illisible'],
+      ['IBAN habituel absent : même décision dans la page de suivi', () => lancer('État des factures', {}, [connu[0], { ...connu[0], id: 2, iban: null, statut: 'à valider', motif: '' }])[1], (r) => r.statut === 'à vérifier' && r.motif === 'IBAN habituel absent ou illisible'],
+      ['ni IBAN connu ni mot bancaire : accepté', () => juger(JUSTE, PDF), (r) => r.statut === 'à valider'],
+      ['prélèvement sur « votre compte bancaire » : accepté', () => juger(JUSTE, `${PDF}Il sera prélevé le 17/01/2027 sur votre compte bancaire.`), (r) => r.statut === 'à valider'],
+      ['« carte bancaire », « tenir compte » : acceptés', () => juger(JUSTE, `${PDF}Payé par carte bancaire. Merci de tenir compte de nos horaires.`), (r) => r.statut === 'à valider'],
+      ['« Nouvelle adresse » après l\'IBAN connu : accepté', () => juger(JUSTE, `${avecIban(A)}Nouvelle adresse : 3 rue du Test`, connu), (r) => r.statut === 'à valider'],
+      ['« nouveau RIB » annoncé à côté de l\'IBAN connu : à vérifier', () => juger(JUSTE, `${avecIban(A)}Voici notre nouveau RIB`, connu), (r) => /changement de coordonnées/.test(r.motif)],
+      ['contournement 1, IBAN lituanien sans le mot IBAN : lu, RIB modifié', () => juger(JUSTE, `${PDF}Merci de payer sur ${LT.match(/.{1,4}/g).join(' ')}\n`, connu), (r) => r.iban === LT && /^RIB modifié/.test(r.rib)],
+      ['contournement 1 bis, le même avec une clé fausse : à vérifier', () => juger(JUSTE, `${PDF}Merci de payer sur LT00 ${LT.slice(4).match(/.{1,4}/g).join(' ')}\n`), (r) => verifier('iban')(r) && /sans IBAN valide/.test(r.motif)],
+      ['contournement 2, RIB ancien format : à vérifier', () => juger(JUSTE, `${PDF}RIB : 99999 00000 DEMO0000033 00\n`), (r) => verifier('iban')(r) && /sans IBAN valide/.test(r.motif)],
+      ['contournement 2 bis, le même sans le mot RIB : à vérifier', () => juger(JUSTE, `${PDF}99999 00000 DEMO0000033 00\n`), (r) => verifier('iban')(r) && /sans IBAN valide/.test(r.motif)],
+      ['contournement 3, IBAN sur 2 lignes : lu, RIB modifié', () => juger(JUSTE, avecIban(B).replace('9000 00DE', '9000\n00DE'), connu), (r) => r.iban === B && /^RIB modifié/.test(r.rib)],
+      ['contournement 4, IBAN en minuscules : lu, RIB modifié', () => juger(JUSTE, `${PDF}${B.toLowerCase()}\n`, connu), (r) => r.iban === B && /^RIB modifié/.test(r.rib)],
+      ['contournement 5, IBAN avec des tirets : lu, RIB modifié', () => juger(JUSTE, `${PDF}${B.match(/.{1,4}/g).join('-')}\n`, connu), (r) => r.iban === B && /^RIB modifié/.test(r.rib)],
+      ['contournement 6, changement annoncé sans numéro : à vérifier', () => juger(JUSTE, `${PDF}Attention, nos coordonnées ont changé. Contactez-nous.\n`), (r) => r.statut === 'à vérifier' && /changement de coordonnées/.test(r.motif)],
+      ['contournement 6 bis, changement annoncé à côté de l\'IBAN connu : à vérifier', () => juger(JUSTE, `${avecIban(A)}Nos coordonnées bancaires ont changé.\n`, connu), (r) => r.statut === 'à vérifier' && r.iban === A && /changement de coordonnées/.test(r.motif)],
       ['le contrôle du RIB est identique dans les deux nœuds', () => ['Décider du statut', 'État des factures'].map((n) => code(n).match(/\/\/ --- état du RIB[\s\S]*fin de l'état du RIB ---/)[0]), ([x, y]) => x === y],
     ],
     '2. Erreurs silencieuses': [
